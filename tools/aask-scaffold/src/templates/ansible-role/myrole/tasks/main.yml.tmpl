@@ -1,0 +1,17 @@
+---
+- name: Set platform/version specific variables
+  include_tasks: tasks/set_vars.yml
+
+- name: Perform platform/version specific tasks
+  include_tasks: "{{ lookup('first_found', __<<name>>_ff_params) }}"
+  vars:
+    __<<name>>_ff_params:
+      files:
+        - "{{ ansible_facts['distribution'] | lower }}_{{ ansible_facts['distribution_version'] | lower }}.yml"
+        - "{{ ansible_facts['distribution'] | lower }}_{{ ansible_facts['distribution_major_version'] | lower }}.yml"
+        - "{{ ansible_facts['distribution'] | lower }}.yml"
+        - "{{ ansible_facts['os_family'] | lower }}.yml"
+        - "{{ ansible_facts['system'] | lower }}.yml"
+        - default.yml
+      paths:
+        - "{{ role_path }}/tasks/setup"

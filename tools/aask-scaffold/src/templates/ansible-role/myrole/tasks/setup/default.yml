@@ -1,0 +1,5 @@
+---
+# Runs when no matching platform/version vars file is found
+- name: No matching platform/version vars file found
+  ansible.builtin.debug:
+    msg: 'No matching platform/version vars file was found to load.'

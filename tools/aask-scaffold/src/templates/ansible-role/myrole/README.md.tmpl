@@ -1,0 +1,50 @@
+<<name>>
+=========
+
+A brief description of the role goes here.
+
+Requirements
+------------
+
+- None
+
+Role Variables
+--------------
+
+| Variable | Type | Default | Required | Description |
+|---|---|---:|:---:|---|
+| `__rolename_example_var` | string | `''` | No | Example variable used by the role. |
+| `__rolename_feature_enabled` | bool | `false` | No | Enables or disables an example feature in the role. |
+| `__rolename_config` | dict | `{}` | No | Dictionary of role configuration options. |
+| `__rolename_packages` | list | `[]` | No | List of packages to install when applicable. |
+
+Dependencies
+------------
+
+- None
+
+Example Playbook
+----------------
+
+```yaml
+---
+- name: Run <<name>> role example
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Include <<name>> role
+      ansible.builtin.include_role:
+        name: <<name>>
+...
+```
+
+License
+-------
+
+MIT
+
+Author Information
+------------------
+
+Red Hat Consulting Services

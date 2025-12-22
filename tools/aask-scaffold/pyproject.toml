@@ -1,0 +1,9 @@
+[project]
+name = 'aask-scaffold'
+version = '0.1.0'
+description = 'Generic scaffolding tool: copy/render a template tree into a new named output directory.'
+requires-python = '>=3.9'
+dependencies = ['jinja2>=3.1']
+
+[project.scripts]
+aask-scaffold = 'aask_scaffold.cli:main'
